@@ -1,4 +1,4 @@
-name: Build RALLY EXTREME 3D
+name: Build RALLY EXTREME 3D APK
 
 on:
   workflow_dispatch:
@@ -24,16 +24,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
-        run: unzip RallyExtreme3D_CloudBuild.zip
+      - name: Extract Garage Edition
+        run: unzip -o RallyExtreme3D_CloudBuild_GARAGE.zip -d project
 
       - name: Build APK
-        run: |
-          cd RallyExtreme3D_Android
-          gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon -p project :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: RALLY-EXTREME-3D-APK
-          path: RallyExtreme3D_Android/app/build/outputs/apk/debug/app-debug.apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
